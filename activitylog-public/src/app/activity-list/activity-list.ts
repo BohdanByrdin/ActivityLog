@@ -1,4 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+
+/* One activity - same fields as the Activity sub-schema in
+   app_api/models/users.js and as one item returned by
+   GET /api/users/:userid/activities */
+export class Activity {
+  _id!: string;
+  type!: string;
+  date!: string;
+  duration!: number;
+  notes!: string;
+}
 
 @Component({
   imports: [],
@@ -7,6 +18,11 @@ import { Component, signal } from '@angular/core';
   templateUrl: './activity-list.html',
 })
 export class ActivityList {
-  // Define 'type' as a reactive Signal
-  protected readonly type = signal('Running');
+  activity: Activity = {
+    _id: '6ade5e77c2506e88c7b16d01',
+    type: 'Running',
+    date: '2026-03-31',
+    duration: 45,
+    notes: 'Morning 5K run in the park.'
+  };
 }

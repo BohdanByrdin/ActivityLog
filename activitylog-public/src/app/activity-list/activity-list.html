@@ -14,11 +14,10 @@
       </thead>
       <tbody>
         <tr>
-          <!-- Note the parentheses () for Signal invocation -->
-          <td class="activity-type">{{ type() }}</td>
-          <td>2026-03-31</td>
-          <td>45 mins</td>
-          <td>Morning 5K run in the park.</td>
+          <td class="activity-type">{{ activity.type }}</td>
+          <td>{{ activity.date }}</td>
+          <td>{{ activity.duration }} mins</td>
+          <td>{{ activity.notes }}</td>
         </tr>
       </tbody>
     </table>
@@ -28,13 +27,13 @@
   <div class="activity-cards">
     <div class="activity-card">
       <div class="activity-card-top">
-        <span class="activity-type">{{ type() }}</span>
-        <span class="activity-date">2026-03-31</span>
+        <span class="activity-type">{{ activity.type }}</span>
+        <span class="activity-date">{{ activity.date }}</span>
       </div>
       <div class="activity-duration">
-        <span>45 mins</span>
+        <span>{{ activity.duration }} mins</span>
       </div>
-      <p class="activity-notes">Morning 5K run in the park.</p>
+      <p class="activity-notes">{{ activity.notes }}</p>
     </div>
   </div>
 </main>
