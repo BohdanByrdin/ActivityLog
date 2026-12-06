@@ -4,9 +4,11 @@ html
     meta(charset='utf-8')
     meta(name='viewport', content='width=device-width, initial-scale=1.0')
     title= title
+    base(href='/')
     link(rel='stylesheet', href='/stylesheets/bootstrap.min.css')
     link(rel='stylesheet', href='/stylesheets/font-awesome.min.css')
     link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel='stylesheet', href='/build/browser/styles.css')
   body
     //- Navbar is hidden on Login and Register (controller sends hideNav: true)
     if !hideNav
@@ -26,3 +28,5 @@ html
       footer.app-footer
         .app-container
           small &copy; Bohdan Byrdin 2026 &middot; ActivityLog
+
+    block scripts

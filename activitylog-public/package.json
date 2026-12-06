@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:express": "ng build --output-path=../app_public/build --output-hashing=none",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,
