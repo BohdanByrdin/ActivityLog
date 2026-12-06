@@ -1,0 +1,40 @@
+<main class="app-container dashboard">
+  <h2 class="section-title">Recent Activities</h2>
+
+  <!-- Desktop / tablet: table -->
+  <div class="activity-table-card">
+    <table class="activity-table">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Duration</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <!-- Note the parentheses () for Signal invocation -->
+          <td class="activity-type">{{ type() }}</td>
+          <td>2026-03-31</td>
+          <td>45 mins</td>
+          <td>Morning 5K run in the park.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phone: cards -->
+  <div class="activity-cards">
+    <div class="activity-card">
+      <div class="activity-card-top">
+        <span class="activity-type">{{ type() }}</span>
+        <span class="activity-date">2026-03-31</span>
+      </div>
+      <div class="activity-duration">
+        <span>45 mins</span>
+      </div>
+      <p class="activity-notes">Morning 5K run in the park.</p>
+    </div>
+  </div>
+</main>
