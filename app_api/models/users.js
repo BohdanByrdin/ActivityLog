@@ -1,13 +1,13 @@
 const mongoose = require('mongoose');
 const crypto = require('crypto');
 
-/* One activity (Running / Gym / Cycling) - stored inside the user,
+/* One activity (Running / Gym / Cycling / Swimming) - stored inside the user,
    the same way reviews are stored inside a location in Loc8r */
 const activitySchema = new mongoose.Schema({
   type: {
     type: String,
     required: true,
-    enum: ['Running', 'Gym', 'Cycling']
+    enum: ['Running', 'Gym', 'Cycling', 'Swimming']
   },
   date: {
     type: Date,
