@@ -15,8 +15,8 @@
       <tbody>
         <tr>
           <td class="activity-type">{{ activity.type }}</td>
-          <td>{{ activity.date }}</td>
-          <td>{{ activity.duration }} mins</td>
+          <td>{{ activity.date | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ activity.duration | duration }}</td>
           <td>{{ activity.notes }}</td>
         </tr>
       </tbody>
@@ -28,10 +28,10 @@
     <div class="activity-card">
       <div class="activity-card-top">
         <span class="activity-type">{{ activity.type }}</span>
-        <span class="activity-date">{{ activity.date }}</span>
+        <span class="activity-date">{{ activity.date | date: 'yyyy-MM-dd' }}</span>
       </div>
       <div class="activity-duration">
-        <span>{{ activity.duration }} mins</span>
+        <span>{{ activity.duration | duration }}</span>
       </div>
       <p class="activity-notes">{{ activity.notes }}</p>
     </div>
