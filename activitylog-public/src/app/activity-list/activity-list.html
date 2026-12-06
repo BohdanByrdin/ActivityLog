@@ -13,27 +13,37 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td class="activity-type">{{ activity.type }}</td>
-          <td>{{ activity.date | date: 'yyyy-MM-dd' }}</td>
-          <td>{{ activity.duration | duration }}</td>
-          <td>{{ activity.notes }}</td>
-        </tr>
+        @for (activity of activities; track activity._id) {
+          <tr>
+            <td class="activity-type">{{ activity.type }}</td>
+            <td>{{ activity.date | date: 'yyyy-MM-dd' : 'UTC' }}</td>
+            <td>{{ activity.duration | duration }}</td>
+            <td>{{ activity.notes }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">No activities yet.</td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>
 
   <!-- Phone: cards -->
   <div class="activity-cards">
-    <div class="activity-card">
-      <div class="activity-card-top">
-        <span class="activity-type">{{ activity.type }}</span>
-        <span class="activity-date">{{ activity.date | date: 'yyyy-MM-dd' }}</span>
+    @for (activity of activities; track activity._id) {
+      <div class="activity-card">
+        <div class="activity-card-top">
+          <span class="activity-type">{{ activity.type }}</span>
+          <span class="activity-date">{{ activity.date | date: 'yyyy-MM-dd' : 'UTC' }}</span>
+        </div>
+        <div class="activity-duration">
+          <span>{{ activity.duration | duration }}</span>
+        </div>
+        <p class="activity-notes">{{ activity.notes }}</p>
       </div>
-      <div class="activity-duration">
-        <span>{{ activity.duration | duration }}</span>
-      </div>
-      <p class="activity-notes">{{ activity.notes }}</p>
-    </div>
+    } @empty {
+      <p class="activity-notes">No activities yet.</p>
+    }
   </div>
 </main>

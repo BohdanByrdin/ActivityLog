@@ -20,11 +20,36 @@ export class Activity {
   templateUrl: './activity-list.html',
 })
 export class ActivityList {
-  activity: Activity = {
-    _id: '6ade5e77c2506e88c7b16d01',
-    type: 'Cycling',
-    date: '2026-03-31T00:00:00.000Z', // the API returns ISO dates
-    duration: 90,                    // minutes, as stored in MongoDB
-    notes: 'Evening ride along the river.'
-  };
+  // Mock data in the same shape the API returns (newest first).
+  // Angular Lab 2 replaces this with an HTTP GET to the Express API.
+  activities: Activity[] = [
+    {
+      _id: '6ade5e77c2506e88c7b16d04',
+      type: 'Swimming',
+      date: '2026-04-01T00:00:00.000Z',
+      duration: 75,
+      notes: '100 metres distance swim.'
+    },
+    {
+      _id: '6ade5e77c2506e88c7b16d01',
+      type: 'Running',
+      date: '2026-03-31T00:00:00.000Z',
+      duration: 45,
+      notes: 'Morning 5K run in the park.'
+    },
+    {
+      _id: '6ade5e77c2506e88c7b16d02',
+      type: 'Gym',
+      date: '2026-03-30T00:00:00.000Z',
+      duration: 60,
+      notes: 'Upper-body strength workout.'
+    },
+    {
+      _id: '6ade5e77c2506e88c7b16d03',
+      type: 'Cycling',
+      date: '2026-03-29T00:00:00.000Z',
+      duration: 90,
+      notes: 'Evening ride along the river.'
+    }
+  ];
 }
