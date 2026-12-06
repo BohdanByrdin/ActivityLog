@@ -1,11 +1,11 @@
 /* Puts sample activities on one user so the Dashboard has data to show.
-   Usage:  node seed-activities.js <userid>
+   Usage:  node seed-activities.js <email or userid>
    The user's existing activities are replaced by these four. */
 require('./app_api/models/db');
 const mongoose = require('mongoose');
 const User = mongoose.model('User');
 
-const userId = process.argv[2];
+const who = process.argv[2];
 
 const activities = [
   { type: 'Swimming', date: new Date('2026-04-01'), duration: 75, notes: '100 metres distance swim.' },
@@ -14,20 +14,21 @@ const activities = [
   { type: 'Cycling',  date: new Date('2026-03-29'), duration: 90, notes: 'Evening ride along the river.' }
 ];
 
-if (!userId || !mongoose.isValidObjectId(userId)) {
-  console.log('Usage: node seed-activities.js <userid>');
+if (!who) {
+  console.log('Usage: node seed-activities.js <email or userid>');
   process.exit(1);
 }
+const query = who.includes('@') ? { email: who.toLowerCase() } : { _id: who };
 
 mongoose.connection.once('open', async () => {
   try {
-    const user = await User.findByIdAndUpdate(
-      userId,
+    const user = await User.findOneAndUpdate(
+      query,
       { $set: { activities } },
       { new: true, runValidators: true }
     );
     if (!user) {
-      console.log('No user with id', userId);
+      console.log('No user found for', who);
     } else {
       console.log(`Saved ${user.activities.length} activities for ${user.name} (${user.email})`);
     }

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { DurationPipe } from '../duration-pipe';
 import { Activity, ActivityLogData } from '../activity-log-data';
@@ -12,10 +12,12 @@ import { Activity, ActivityLogData } from '../activity-log-data';
 export class ActivityList implements OnInit {
   private activityLogData = inject(ActivityLogData);
   private cdr = inject(ChangeDetectorRef);
+  private host = inject(ElementRef);
 
-  // Until login with Passport is added, the Dashboard shows the activities
-  // of one test user. Put the _id of a user from your users collection here.
-  private readonly userId = '6ade5e77c2506e88c7b16dbe';
+  // On the Express Dashboard the logged-in user's id comes from the
+  // data-user-id attribute set in dashboard.pug. When the component runs on
+  // its own (ng serve on port 4200) there is no login, so a test user is used.
+  private readonly devUserId = '6ade5e77c2506e88c7b16dbe';
 
   activities: Activity[] = [];
   loading = true;
@@ -23,7 +25,8 @@ export class ActivityList implements OnInit {
 
   private async getActivities(): Promise<void> {
     try {
-      this.activities = await this.activityLogData.getActivities(this.userId);
+      const userId = this.host.nativeElement.getAttribute('data-user-id') || this.devUserId;
+      this.activities = await this.activityLogData.getActivities(userId);
       console.log('Fetched activities:', this.activities);
     } catch (error) {
       console.error('Error fetching activities:', error);
