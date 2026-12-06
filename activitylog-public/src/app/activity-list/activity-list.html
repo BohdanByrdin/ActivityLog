@@ -1,6 +1,8 @@
-<main class="app-container dashboard">
-  <h2 class="section-title">Recent Activities</h2>
-
+@if (loading) {
+  <p class="activity-notes">Loading activities...</p>
+} @else if (errorMessage) {
+  <p class="activity-notes">{{ errorMessage }}</p>
+} @else {
   <!-- Desktop / tablet: table -->
   <div class="activity-table-card">
     <table class="activity-table">
@@ -46,4 +48,4 @@
       <p class="activity-notes">No activities yet.</p>
     }
   </div>
-</main>
+}
