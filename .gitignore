@@ -59,3 +59,9 @@ typings/
 
 # next.js build output
 .next
+
+# SSL certificate and private key (never commit the key)
+sslcert/
+
+# PhpStorm settings
+.idea/
