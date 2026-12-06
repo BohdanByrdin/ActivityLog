@@ -10,6 +10,9 @@ block content
         span.auth-brand-name= pageHeader.title
       p.auth-subtitle= pageHeader.strapline
 
+      if error
+        p.auth-error(role='alert')= error
+
       form(action=form.action, method='post')
         each field in form.fields
           +formField(field)

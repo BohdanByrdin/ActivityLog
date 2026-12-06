@@ -10,7 +10,7 @@ mixin formField(field)
     label(for=field.id)= field.label
     if field.type === 'password'
       .password-wrap
-        input.form-control(id=field.id, name=field.id, type='password', placeholder=field.placeholder, required)
+        input.form-control(id=field.id, name=field.id, type=field.type, placeholder=field.placeholder, value=field.value, required)
         button.toggle-password(type='button', data-target=field.id, aria-label='Show password')
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
     else

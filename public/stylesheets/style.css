@@ -405,3 +405,12 @@ body {
     display: block;
   }
 }
+.auth-error {
+  margin: -10px 0 20px;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}

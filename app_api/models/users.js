@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
-const crypto = require('crypto');
+// passport-local-mongoose is written in TypeScript; in CommonJS the plugin
+// can be the module itself or its default export
+const plm = require('passport-local-mongoose');
+const passportLocalMongoose = plm.default || plm;
 
 /* One activity (Running / Gym / Cycling / Swimming) - stored inside the user,
    the same way reviews are stored inside a location in Loc8r */
@@ -30,7 +33,8 @@ const activitySchema = new mongoose.Schema({
 });
 
 /* User account - data sent by the Register and Login pages.
-   The password itself is never stored: later Passport.js will save a hash + salt.
+   The password itself is never stored: passport-local-mongoose saves a
+   hash and a salt instead (fields added by the plugin below).
    confirmPassword is only checked in the form, it is not stored either. */
 const userSchema = new mongoose.Schema({
   name: {
@@ -45,8 +49,6 @@ const userSchema = new mongoose.Schema({
     lowercase: true,
     trim: true
   },
-  hash: String,
-  salt: String,
   createdOn: {
     type: Date,
     'default': Date.now
@@ -54,22 +56,12 @@ const userSchema = new mongoose.Schema({
   activities: [activitySchema]
 });
 
-/* Password helpers - the password itself is never saved, only salt + hash */
-userSchema.methods.setPassword = function (password) {
-  this.salt = crypto.randomBytes(16).toString('hex');
-  this.hash = crypto
-    .pbkdf2Sync(password, this.salt, 1000, 64, 'sha512')
-    .toString('hex');
-};
-
-userSchema.methods.validPassword = function (password) {
-  if (!this.salt || !this.hash) {
-    return false;
-  }
-  const hash = crypto
-    .pbkdf2Sync(password, this.salt, 1000, 64, 'sha512')
-    .toString('hex');
-  return this.hash === hash;
-};
+/* Passport: users log in with their email address.
+   The plugin adds hash + salt, register(), authenticate(),
+   createStrategy(), serializeUser() and deserializeUser(). */
+userSchema.plugin(passportLocalMongoose, {
+  usernameField: 'email',
+  usernameLowerCase: true
+});
 
 mongoose.model('User', userSchema);

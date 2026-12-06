@@ -1,8 +1,13 @@
-/* GET registration page */
-const register = function (req, res) {
-  res.render('auth-form', {
+const passport = require('passport');
+const mongoose = require('mongoose');
+const User = mongoose.model('User');
+
+/* Data for the Registration page; values keeps what the user typed */
+const registerPage = function (error, values = {}) {
+  return {
     title: 'Register - ActivityLog',
     hideNav: true,
+    error,
     pageHeader: {
       title: 'ActivityLog',
       strapline: 'Create your developer account'
@@ -11,8 +16,8 @@ const register = function (req, res) {
       action: '/register',
       button: 'Register',
       fields: [
-        { id: 'name', label: 'Full Name', type: 'text', placeholder: 'John Doe' },
-        { id: 'email', label: 'Email Address', type: 'email', placeholder: 'john@example.com' },
+        { id: 'name', label: 'Full Name', type: 'text', placeholder: 'John Doe', value: values.name },
+        { id: 'email', label: 'Email Address', type: 'email', placeholder: 'john@example.com', value: values.email },
         { id: 'password', label: 'Password', type: 'password', placeholder: '••••••••' },
         { id: 'confirmPassword', label: 'Confirm Password', type: 'password', placeholder: '••••••••' }
       ]
@@ -22,14 +27,15 @@ const register = function (req, res) {
       linkText: 'Login',
       href: '/login'
     }
-  });
+  };
 };
 
-/* GET login page */
-const login = function (req, res) {
-  res.render('auth-form', {
+/* Data for the Login page */
+const loginPage = function (error) {
+  return {
     title: 'Login - ActivityLog',
     hideNav: true,
+    error,
     pageHeader: {
       title: 'ActivityLog',
       strapline: 'Welcome back! Please login.'
@@ -47,24 +53,74 @@ const login = function (req, res) {
       linkText: 'Register',
       href: '/register'
     }
+  };
+};
+
+/* GET registration page */
+const register = function (req, res) {
+  res.render('auth-form', registerPage());
+};
+
+/* POST registration form: create the user with passport-local-mongoose,
+   then log them in and go to the Dashboard */
+const doRegister = async function (req, res, next) {
+  const { name, email, password, confirmPassword } = req.body;
+
+  if (!name || !email || !password) {
+    return res.render('auth-form', registerPage('All fields are required.', req.body));
+  }
+  if (password !== confirmPassword) {
+    return res.render('auth-form', registerPage('Passwords do not match.', req.body));
+  }
+
+  try {
+    const user = await User.register(new User({ name, email }), password);
+    req.login(user, function (err) {
+      if (err) { return next(err); }
+      res.redirect('/dashboard');
+    });
+  } catch (err) {
+    const message = err.name === 'UserExistsError'
+        ? 'An account with this email already exists.'
+        : 'Could not create the account. Please check your details.';
+    res.render('auth-form', registerPage(message, req.body));
+  }
+};
+
+/* GET login page (shows the error from a failed login, if any) */
+const login = function (req, res) {
+  const error = req.flash('error')[0];
+  res.render('auth-form', loginPage(error));
+};
+
+/* POST login form: Passport checks the email and password */
+const doLogin = passport.authenticate('local', {
+  successRedirect: '/dashboard',
+  failureRedirect: '/login',
+  failureFlash: 'Incorrect email or password.'
+});
+
+/* GET logout */
+const logout = function (req, res, next) {
+  req.logout(function (err) {
+    if (err) { return next(err); }
+    res.redirect('/login');
   });
 };
 
-/* POST registration form (temporary: real saving comes later with MongoDB + Passport)
-   Data the form sends: { name, email, password, confirmPassword } */
-const doRegister = function (req, res) {
+/* Middleware: only logged-in users can open a page */
+const requireLogin = function (req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
   res.redirect('/login');
-};
-
-/* POST login form (temporary: real checking comes later with Passport)
-   Data the form sends: { email, password } */
-const doLogin = function (req, res) {
-  res.redirect('/dashboard');
 };
 
 module.exports = {
   register,
   login,
   doRegister,
-  doLogin
+  doLogin,
+  logout,
+  requireLogin
 };

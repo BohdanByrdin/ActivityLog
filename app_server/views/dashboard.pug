@@ -5,8 +5,9 @@ block content
     h1.dashboard-title= pageHeader.title
     h2.section-title= pageHeader.strapline
 
-    //- Angular standalone component replaces the old server-rendered table and cards
-    app-activity-list Loading...
+    //- Angular standalone component replaces the old server-rendered table and cards.
+    //- It reads the logged-in user's id from data-user-id.
+    app-activity-list(data-user-id=user._id) Loading...
 
 block scripts
   script(type='module', src='/build/browser/main.js')
